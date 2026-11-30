@@ -89,7 +89,8 @@ def build_item(block, rubro):
     if rec['provider'] is None and rec['is_reversal'] and 'cuota' in low:
         rec['provider'] = 'AGIP INM/ABL'; rec['provider_inferred'] = True
     if rec['provider'] is None:
-        if 'gastos bancarios' in low: rec['group'] = 'Gastos bancarios'
+        # desde nov-2026 la liquidación separa 'INGRESOS BRUTOS SOBRE CREDITO' dentro del rubro bancario
+        if 'gastos bancarios' in low or rubro == 'GASTOS BANCARIOS' or 'ingresos brutos' in low: rec['group'] = 'Gastos bancarios'
         elif 'iva sobre honorarios' in low or 'iva s/ honorarios' in low: rec['group'] = 'IVA s/ honorarios administración'
         elif 'seguro' in low: rec['group'] = 'Seguro (sin proveedor)'
         else: rec['group'] = 'Compras varias (sin proveedor)'
